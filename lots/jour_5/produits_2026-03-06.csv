@@ -1,0 +1,13 @@
+id_produit,nom,categorie,prix
+1,Vélo de route Aero,Vélos,1200.00
+2,Vélo VTT Trail,Vélos,950.00
+3,Vélo urbain City,Vélos,640.00
+4,Casque Pro,Accessoires,65.00
+5,Antivol,Accessoires,35.00
+6,Bidon,Accessoires,8.00
+7,Pompe,Accessoires,22.00
+8,Maillot,Vêtements,45.00
+9,Cuissard,Vêtements,55.00
+10,Gants,Vêtements,25.00
+11,Chambre à air,Pièces,7.50
+12,Pneu route,Pièces,39.00
