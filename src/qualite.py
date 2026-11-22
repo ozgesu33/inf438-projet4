@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
+from decimal import Decimal, InvalidOperation
+from math import isfinite
 
 import pandas as pd
 
@@ -43,13 +45,14 @@ def _convertir(v: str, typ: str):
             return None, "DATE_FORMAT"
         return (d.date() if typ == "date" else d), None
     try:
-        x = float(v.strip())
         if typ == "int":
-            if x != int(x):
+            x = Decimal(v.strip())
+            if not x.is_finite() or not -(2**63) <= x < 2**63 or x != x.to_integral_value():
                 return None, "TYPE"
             return int(x), None
-        return x, None
-    except ValueError:
+        x = float(v.strip())
+        return (x, None) if isfinite(x) else (None, "TYPE")
+    except (InvalidOperation, ValueError):
         if typ == "int" and re.fullmatch(r"[A-Za-z]+\d+", v.strip()):
             return None, "TYPE"
         return None, ("TYPE_SYMBOLE" if SYMBOLES.search(v.strip()) else "TYPE")
